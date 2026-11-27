@@ -211,7 +211,8 @@
             "riot-news",
             "meddler",
             "tracker",
-            "riot-season1"
+            "riot-season1",
+            "map-report"
           ],
           "table": {
             "headers": [
@@ -246,12 +247,19 @@
             ]
           },
           "paragraphs": [
-            "These are different levels of certainty. “Skins remain usable” answers the ownership-continuity concern; it does not establish the final appearance of every skin. Similarly, keeping runes does not mean the current rune interface or every option will be unchanged. Read each clarification narrowly enough that it still means what the developer actually said."
+            "These are different levels of certainty. “Skins remain usable” answers the ownership-continuity concern; it does not establish the final appearance of every skin. Similarly, keeping runes does not mean the current rune interface or every option will be unchanged. Read each clarification narrowly enough that it still means what the developer actually said.",
+            "Preview reporting on Summoner’s Rift follows the same rule: refreshed scenery, jungle areas and minions described in early coverage do not confirm final movement boundaries, camp layouts or objective timers."
           ],
-          "related": {
-            "href": "/changes/",
-            "label": "Open the confirmed change ledger"
-          }
+          "related": [
+            {
+              "href": "/changes/",
+              "label": "Open the confirmed change ledger"
+            },
+            {
+              "href": "/map/",
+              "label": "Read the LoL New Dawn map & Summoner’s Rift guide"
+            }
+          ]
         },
         {
           "id": "runes",
@@ -1157,11 +1165,11 @@
       "navLabel": "Map",
       "showTimeline": false,
       "title": "League of Legends New Dawn Map: Summoner’s Rift Guide",
-      "description": "Track the New Dawn map preview, compare current Summoner’s Rift basics with reporting, and see which terrain, jungle and objective details remain unconfirmed.",
+      "description": "Track the LoL New Dawn map preview: compare Summoner’s Rift basics with reporting across terrain, vision, jungle camps and objectives still unconfirmed.",
       "heading": "League of Legends New Dawn map",
       "eyebrow": "SUMMONER’S RIFT / PREVIEW EVIDENCE",
       "lead": "Summoner’s Rift: the preview and the open questions.",
-      "intro": "Preview coverage of the League of Legends New Dawn map describes refreshed Summoner’s Rift scenery, jungle areas and creatures, and updated minions. Here is a compact record of those reported visuals, the current-game reference and the terrain or objective rules that still need confirmation.",
+      "intro": "Preview coverage of the League of Legends New Dawn map describes refreshed Summoner’s Rift scenery, jungle areas and creatures, and updated minions. This LoL New Dawn map guide breaks those reported visuals down across terrain and vision, jungle camps, and major objectives—keeping preview observations separate from rules that still need confirmation.",
       "heroImage": {
         "src": "/assets/official-teaser.webp",
         "alt": "Official New Dawn teaser thumbnail, not a map diagram",
@@ -1178,11 +1186,11 @@
       "sections": [
         {
           "id": "evidence-ledger",
-          "heading": "New Dawn map changes: what does the evidence support?",
-          "label": "NEW DAWN / EVIDENCE NOTES",
-          "text": "Sheep Esports describes a brighter, more detailed Summoner’s Rift preview, including jungle areas and creatures, alongside redesigned minions. These are observations attributed to that report; they are not a final list of playable terrain or monster changes.",
+          "heading": "LoL New Dawn map terrain and vision: reported vs unconfirmed",
+          "label": "01 / TERRAIN & VISION",
+          "text": "Sheep Esports describes a brighter, more detailed Summoner’s Rift preview alongside redesigned minions. Those are visual observations attributed to secondary preview reporting—not a measured collision diagram, brush vision specification or final lane ruleset.",
           "paragraphs": [
-            "The table keeps the reported element and the unanswered gameplay question together. That helps distinguish a visual refresh from a rule that would change how you move, clear the jungle or contest an objective."
+            "Keep visual presentation separate from playable geometry. Updated lighting, foliage and decorative props can change how a lane corridor or river entrance looks without proving that a wall has moved, a dash crosses differently or a bush covers a different sightline."
           ],
           "sourceIds": [
             "map-report",
@@ -1190,33 +1198,118 @@
           ],
           "table": {
             "headers": [
-              "Reported preview element",
-              "What it does not yet establish"
+              "Reported in preview coverage",
+              "Not yet confirmed"
             ],
             "rows": [
               [
-                "Brighter, more detailed Rift scenery.",
-                "Exact movement boundaries, terrain collision or vision behavior."
+                "Brighter, more detailed Summoner’s Rift scenery and lighting.",
+                "Exact movement boundaries, wall widths, dash clearances or terrain collision."
               ],
               [
-                "New-looking jungle areas and creatures.",
-                "A final camp layout, spawn schedule, monster statistics or objective rewards."
+                "Refreshed foliage and environmental detail around lanes and river.",
+                "Bush placement, brush vision edges, ward sightlines or line-of-sight rules."
               ],
               [
-                "Redesigned minion presentation.",
-                "Changes to wave timing, unit strength or lane economy."
+                "Redesigned minion presentation noted in preview reporting.",
+                "Minion wave timing, unit stats, pathing behavior or lane gold and XP economy."
               ],
               [
-                "A broader refresh of the map’s look.",
-                "A separate game mode or a complete replacement ruleset."
+                "A broader visual refresh of Summoner’s Rift presentation.",
+                "Changes to overall map dimensions, lane symmetry, turret ranges or a separate game mode."
               ]
             ]
           }
         },
         {
+          "id": "jungle-layout",
+          "heading": "New Dawn map jungle: camp layout, spawns and monsters",
+          "label": "02 / JUNGLE CAMPS & CREATURES",
+          "text": "Preview reporting notes updated jungle areas and creatures on the refreshed Summoner’s Rift. Seeing redesigned jungle visuals does not establish where every camp sits, when camps spawn or how fast champions can clear them.",
+          "paragraphs": [
+            "A reliable jungle route requires a documented game version and published numbers. Until Riot releases playable rules or test notes, keep preview creature impressions separate from current-game clear timers and camp mechanics."
+          ],
+          "sourceIds": [
+            "map-report",
+            "teaser",
+            "rift-basics"
+          ],
+          "table": {
+            "headers": [
+              "Reported in preview coverage",
+              "Not yet confirmed"
+            ],
+            "rows": [
+              [
+                "Updated jungle areas described in Summoner’s Rift preview coverage.",
+                "Final camp layout, leash ranges, wall-hop angles or jungle entrance widths."
+              ],
+              [
+                "New-looking jungle creatures and refreshed camp visuals.",
+                "Initial spawn timers, camp respawn intervals or staged camp-evolution schedules."
+              ],
+              [
+                "Visual presentation changes across jungle encounters.",
+                "Monster health, attack damage, resistances, gold bounties or experience values."
+              ],
+              [
+                "Early preview scenes of the updated Rift environment.",
+                "Jungle companion rules, Smite behavior, plant placements or optimal clear paths."
+              ]
+            ]
+          },
+          "related": {
+            "href": "/changes/#client-visuals",
+            "label": "See how map visuals fit into wider New Dawn changes"
+          }
+        },
+        {
+          "id": "jungle-objectives",
+          "heading": "New Dawn map objectives: Baron Nashor and elemental drakes",
+          "label": "03 / MAJOR OBJECTIVES",
+          "text": "Riot’s current How to Play guide lists Baron Nashor and drakes among Summoner’s Rift’s major objectives. Across the checked New Dawn announcements and preview reporting, no final objective schedule, buff value or elemental map-shift rule has been published.",
+          "paragraphs": [
+            "Do not relabel existing Baron or drake timers as confirmed LoL New Dawn map rules. Even when an objective pit or creature model looks refreshed in preview footage, its spawn timing, combat mechanics and teamwide rewards require explicit documentation."
+          ],
+          "sourceIds": [
+            "rift-basics",
+            "map-report",
+            "teaser",
+            "riot-news"
+          ],
+          "table": {
+            "headers": [
+              "Reported or current-game baseline",
+              "Not yet confirmed for New Dawn"
+            ],
+            "rows": [
+              [
+                "Baron Nashor and drakes are core major objectives in current Summoner’s Rift.",
+                "New Dawn spawn times, respawn intervals or mid-game objective handoff timing."
+              ],
+              [
+                "Preview coverage describes an overall visual refresh across Summoner’s Rift.",
+                "Baron pit and dragon pit geometry, blast-cone access or wall-crossing angles."
+              ],
+              [
+                "Current Summoner’s Rift separates drake encounters from lane and camp play.",
+                "Whether elemental drake types, Elemental Rift terrain shifts or Dragon Soul effects change."
+              ],
+              [
+                "Official announcements place the full reveal in January 2027 and release later in 2027.",
+                "Baron buff stats, drake rewards, objective bounties or pre-Baron pit objective rules."
+              ]
+            ]
+          },
+          "related": {
+            "href": "/changes/",
+            "label": "Check the wider New Dawn change ledger"
+          }
+        },
+        {
           "id": "current-baseline",
           "heading": "Current Summoner’s Rift: the baseline for comparison",
-          "label": "NEW DAWN / EVIDENCE NOTES",
+          "label": "04 / CURRENT BASELINE",
           "text": "Riot’s current beginner guide describes a team game in which players advance through lanes toward the opposing Nexus. Turrets and inhibitors obstruct that route, and the jungle lies between the lanes. Its major objectives include Baron Nashor and drakes.",
           "paragraphs": [
             "That is the reference model for this comparison, not a claim about which details New Dawn will preserve. The guide also distinguishes top, jungle, mid, bot and support roles. Returning players can use it to refresh the vocabulary before reading preview coverage.",
@@ -1229,7 +1322,7 @@
         {
           "id": "visuals-geometry",
           "heading": "Map visuals and playable geometry answer different questions",
-          "label": "NEW DAWN / EVIDENCE NOTES",
+          "label": "05 / READING PREVIEW SHOTS",
           "text": "For players, the important distinction is between presentation and movement. An area can look different without proving that a path is open, a bush has changed its vision behavior or a ward spot works differently.",
           "paragraphs": [
             "A camera angle or decorative object can change how an entrance looks without measuring where a champion can walk. To settle a route or wall-crossing claim, look for explicit documentation or gameplay demonstrating that movement. A still image alone is not a collision map."
@@ -1244,33 +1337,17 @@
           }
         },
         {
-          "id": "jungle-objectives",
-          "heading": "New Dawn jungle and objectives: questions still unanswered",
-          "label": "NEW DAWN / EVIDENCE NOTES",
-          "text": "The reviewed material does not establish a final camp layout, monster statistics, spawn schedule, objective rewards or vision rules for New Dawn. A creature appearing different does not by itself tell us whether its gameplay changes.",
-          "paragraphs": [
-            "A jungle guide would need to identify a version and the actual changed rule. A preview creature’s appearance is not enough to calculate a fastest clear or an objective timing. Until new rules are published, do not relabel a current-game route as a tested New Dawn route."
-          ],
-          "sourceIds": [
-            "teaser",
-            "rift-basics"
-          ],
-          "related": {
-            "href": "/changes/",
-            "label": "Check the wider New Dawn change ledger"
-          }
-        },
-        {
           "id": "next-map-update",
-          "label": "NEXT / MAP DETAILS",
-          "heading": "What would make the next map update useful?",
+          "label": "06 / NEXT CHECKPOINT",
+          "heading": "What would make the next New Dawn map update useful?",
           "text": "The next useful evidence would be a labeled layout, named terrain changes or documented objective rules. A test version should keep its test label until final release information confirms it.",
           "paragraphs": [
-            "The January reveal is the next announced presentation, but it has not promised every missing map detail. Use the release guide for timing and the original teaser for preview context. This page adds no launch day or claimed final diagram."
+            "The January 2027 reveal—followed by playtesting shortly afterward—is the next announced checkpoint, though Riot has not promised every missing map detail on reveal day. Use the release guide for timing and the original teaser for preview context. This page adds no launch day or claimed final diagram."
           ],
           "sourceIds": [
             "riot-news",
-            "riot-hub"
+            "riot-hub",
+            "riot-season1"
           ],
           "related": {
             "href": "/release-date/",
@@ -1279,6 +1356,10 @@
         }
       ],
       "faq": [
+        {
+          "question": "Does the LoL New Dawn map change Summoner’s Rift terrain or jungle camps?",
+          "answer": "Preview coverage reports refreshed Summoner’s Rift scenery, jungle areas and creatures, and updated minions, but final terrain collision, bush vision, camp layouts and monster stats have not been confirmed in the checked sources."
+        },
         {
           "question": "Is there a final downloadable New Dawn map image?",
           "answer": "No final layout is supplied by the sources reviewed for this guide. The thumbnail shown here is promotional artwork, not a terrain diagram."
@@ -1289,7 +1370,7 @@
         },
         {
           "question": "Can I use current Baron and dragon timers for New Dawn?",
-          "answer": "Do not relabel existing values as confirmed New Dawn rules. The reviewed material does not give a final New Dawn objective schedule."
+          "answer": "Do not relabel existing values as confirmed New Dawn rules. The reviewed material does not give a final New Dawn objective schedule or elemental drake ruleset."
         }
       ]
     },

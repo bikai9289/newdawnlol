@@ -46,7 +46,7 @@ export function validateContent(content, dates, site, locales) {
       if (!Array.isArray(section.sourceIds) || !section.sourceIds.length || section.sourceIds.some(id => !sourceIds.has(id))) fail('unknown or missing section sources');
       if(section.paragraphs && (!Array.isArray(section.paragraphs)||section.paragraphs.some(p=>!text(p))))fail('invalid paragraphs');
       if(section.table && (!Array.isArray(section.table.headers)||!section.table.headers.length||section.table.headers.some(h=>!text(h))||!Array.isArray(section.table.rows)||section.table.rows.some(r=>!Array.isArray(r)||r.length!==section.table.headers.length||r.some(v=>!text(v)))))fail('invalid comparison table');
-      if(section.related && (!/^\/(?:[a-z0-9-]+\/)*(?:#[a-z0-9-]+)?$/.test(section.related.href)||!text(section.related.label)))fail('invalid contextual link');
+      if(section.related){const links=Array.isArray(section.related)?section.related:[section.related];if(!links.length||links.some(l=>!l||!/^\/(?:[a-z0-9-]+\/)*(?:#[a-z0-9-]+)?$/.test(l.href)||!text(l.label)))fail('invalid contextual link');}
       image(section.image);
     }
     for (const item of page.faq) if (!text(item.question) || !text(item.answer)) fail('incomplete FAQ');

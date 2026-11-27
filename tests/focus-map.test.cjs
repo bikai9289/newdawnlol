@@ -14,11 +14,16 @@ test('changes consolidate runes, champions and labeled rumors; teaser provides a
  for(const id of ['runes-talents','champion-continuity','client-visuals','unconfirmed'])assert.ok(changes.sections.some(s=>s.id===id));
  assert.ok(c.pages.find(p=>p.route==='/teaser/').sections.some(s=>s.id==='viewing-checklist'));
 });
-test('map page has a distinct evidence ledger, context and links rather than invented final geometry',()=>{
+test('map page has system-grouped evidence ledgers, context and links rather than invented final geometry',()=>{
  const page=c.pages.find(p=>p.route==='/map/');assert.equal(page.published,true);
  assert.match(page.title,/New Dawn Map/);
- assert.ok(page.sections.some(s=>s.id==='evidence-ledger'&&s.table));
+ for(const id of ['evidence-ledger','jungle-layout','jungle-objectives']){
+  const sec=page.sections.find(s=>s.id===id);
+  assert.ok(sec&&sec.table&&sec.table.headers.length===2&&sec.table.rows.length>=3,`/map/ ${id} has two-column table`);
+ }
  assert.ok(page.sections.some(s=>s.id==='current-baseline'));
  assert.ok(page.relatedRoutes.includes('/changes/'));
  assert.ok(fs.existsSync('dist/map/index.html'));
+ const homeHtml=fs.readFileSync('dist/index.html','utf8');
+ assert.match(homeHtml,/class="context-link" href="\/map\/"/,'homepage includes contextual body link to /map/');
 });
