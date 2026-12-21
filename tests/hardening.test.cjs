@@ -50,6 +50,10 @@ test('_headers sets HSTS sitewide and X-Robots-Tag noindex only for pages.dev ho
  assert.match(rootBlock,/Strict-Transport-Security:\s*max-age=31536000;\s*includeSubDomains/);
  assert.doesNotMatch(rootBlock,/X-Robots-Tag:\s*noindex/i,'production custom domain is indexable');
 
+ const cssBlock=blocks.find(b=>b.startsWith('/site.css\n'));
+ assert.ok(cssBlock,'/site.css cache header block exists');
+ assert.match(cssBlock,/Cache-Control:\s*public,\s*max-age=0,\s*must-revalidate/);
+
  const prodPagesBlock=blocks.find(b=>b.startsWith('https://:project.pages.dev/*\n'));
  assert.ok(prodPagesBlock,'pages.dev host header block exists');
  assert.match(prodPagesBlock,/X-Robots-Tag:\s*noindex/);
@@ -116,7 +120,7 @@ test('figure captions group copyright and source link cleanly without orphaned d
   const captions=[...html.matchAll(/<figcaption>([\s\S]*?)<\/figcaption>/g)].map(m=>m[1]);
   assert.ok(captions.length>=1,`${file} has at least one figcaption`);
   for(const cap of captions){
-   assert.match(cap,/^<span class="caption-text">[^<]+<\/span><span class="caption-meta">© Riot Games · <a href="https:\/\/[^"]+">Original source ↗<\/a><\/span>$/);
+   assert.match(cap,/^<span class="caption-text">[^<]+<\/span> <span class="caption-meta">© Riot Games · <a href="https:\/\/[^"]+">Original source ↗<\/a><\/span>$/);
   }
  }
 });

@@ -32,7 +32,7 @@ function timeline() {
 function figure(image,hero=false){
  if(!image)return '';
  if(!fs.existsSync(path.join(root,'public',image.src)))throw Error('Missing editorial image: '+image.src);
- return `<figure class="editorial-image ${hero?'hero-art':''}"><img src="${esc(image.src)}" width="${image.width||1280}" height="${image.height||720}" alt="${esc(image.alt)}" ${hero?'fetchpriority="high"':'loading="lazy"'} decoding="async"><figcaption><span class="caption-text">${esc(image.caption)}</span><span class="caption-meta">© Riot Games · <a href="${esc(source(image.sourceId).url)}">Original source ↗</a></span></figcaption></figure>`;
+ return `<figure class="editorial-image ${hero?'hero-art':''}"><img src="${esc(image.src)}" width="${image.width||1280}" height="${image.height||720}" alt="${esc(image.alt)}" ${hero?'fetchpriority="high"':'loading="lazy"'} decoding="async"><figcaption><span class="caption-text">${esc(image.caption)}</span> <span class="caption-meta">© Riot Games · <a href="${esc(source(image.sourceId).url)}">Original source ↗</a></span></figcaption></figure>`;
 }
 for (const page of pages) {
   const home = page.route === '/';
@@ -85,7 +85,7 @@ write('llms.txt', [
   ''
 ].join('\n'));
 write('_redirects', pages.filter(p=>p.route!=='/').map(p=>`${p.route}index.html ${p.route} 301\n`).join('')+'/about/index.html /about/ 301\n/index.html / 301\n');
-write('_headers', `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Strict-Transport-Security: max-age=31536000; includeSubDomains\n  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'\n${site.indexing ? '' : '  X-Robots-Tag: noindex, follow\n'}\n/assets/*\n  Cache-Control: public, max-age=86400\n\nhttps://:project.pages.dev/*\n  X-Robots-Tag: noindex\n\nhttps://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex\n`);
+write('_headers', `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Strict-Transport-Security: max-age=31536000; includeSubDomains\n  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'\n${site.indexing ? '' : '  X-Robots-Tag: noindex, follow\n'}\n/site.css\n  Cache-Control: public, max-age=0, must-revalidate\n\n/assets/*\n  Cache-Control: public, max-age=86400\n\nhttps://:project.pages.dev/*\n  X-Robots-Tag: noindex\n\nhttps://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex\n`);
 const previous = output + '-previous';
 const hadPrevious = fs.existsSync(destination);
 if (hadPrevious) fs.renameSync(destination, previous);
