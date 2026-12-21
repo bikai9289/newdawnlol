@@ -38,7 +38,7 @@ Unpublished routes in `src/data/content.json`: characters, leaks, runes and news
 
 `src/data/locales.json` retains disabled es/pt/tr metadata. To publish translations, enable the locale and site language, provide translated page data and dates, and assign the same `translationKey` to all versions including English. Only published members receive reciprocal hreflang and x-default. No unpublished translation URLs are emitted.
 
-`scripts/build.mjs` generates canonical, OG/Twitter, WebSite/WebPage and breadcrumb data, sitemap, robots, redirects and security headers. No WebApplication or FAQ rich-result claim is used. All content and FAQ work without browser JavaScript.
+`scripts/build.mjs` generates canonical, OG/Twitter, WebSite/WebPage and breadcrumb data, sitemap, robots, `llms.txt`, redirects and security headers (including HSTS and `X-Robots-Tag: noindex` for `*.pages.dev` hosts). No WebApplication or FAQ rich-result claim is used. All content and FAQ work without browser JavaScript.
 
 Each of the six editorial pages lists the other five in its bottom Related guides navigation. The route-specific lists exclude the current page and unpublished routes; acceptance tests check the exact destinations without duplicates.
 
@@ -57,7 +57,7 @@ GitHub Actions runs `npm run check`. Direct Pages/GitHub integration needs no de
 
 `npm run check`: Node acceptance tests plus clean build. `npm run test:browser`: existing Playwright via `PLAYWRIGHT_MODULE` or resolvable `playwright`; starts its own preview, checks 320/390/768/1440 px, FAQ, browser errors and missing routes, and saves ignored screenshots. Browser tooling is optional, not a build dependency.
 
-`scripts/create-social-card.py` is an optional Python/Pillow maintenance helper. The committed 1200×630 PNG is copied directly in normal builds. Geometric graphics are original; official video thumbnails retain Riot copyright. Provenance is in `public/art-sources.json`.
+`scripts/create-social-card.py` and `scripts/create-favicons.py` are optional Python/Pillow maintenance helpers. The committed 1200×630 PNG, multi-size `favicon.ico` and PNG brand icons are copied directly in normal builds. Geometric graphics are original; official video thumbnails retain Riot copyright. Provenance is in `public/art-sources.json`.
 
 ## License
 

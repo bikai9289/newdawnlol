@@ -30,6 +30,8 @@ let browser;
    assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://newdawnlol.com'+route);
    const faq=page.locator('details').first();await faq.locator('summary').click();assert.notEqual(await faq.getAttribute('open'),null);
    await faq.locator('summary').click();assert.equal(await faq.getAttribute('open'),null);
+   const metaHeights=await page.locator('figcaption .caption-meta').evaluateAll(els=>els.map(el=>el.getBoundingClientRect().height));
+   assert.ok(metaHeights.length>=1 && metaHeights.every(h=>h<=26),`Caption meta wrapped on ${route} at ${width}: ${JSON.stringify(metaHeights)}`);
    await page.evaluate(()=>window.scrollTo(0,0));
    await page.screenshot({path:path.join(root,'test-results',(route==='/'?'home':route.slice(1,-1))+'-'+width+'.png'),fullPage:true});
   }
@@ -40,6 +42,10 @@ let browser;
  }
  const redirect=await context.request.get(origin+'/release-date',{maxRedirects:0});assert.equal(redirect.status(),301);assert.equal(redirect.headers().location,'/release-date/');
  const image=await context.request.get(origin+'/assets/social-card.png');assert.equal(image.status(),200);assert.match(image.headers()['content-type'],/image\/png/);
+ const ico=await context.request.get(origin+'/favicon.ico');assert.equal(ico.status(),200);assert.match(ico.headers()['content-type'],/image\/x-icon/);
+ const fav48=await context.request.get(origin+'/assets/favicon-48.png');assert.equal(fav48.status(),200);assert.match(fav48.headers()['content-type'],/image\/png/);
+ const appleIcon=await context.request.get(origin+'/assets/apple-touch-icon.png');assert.equal(appleIcon.status(),200);assert.match(appleIcon.headers()['content-type'],/image\/png/);
+ const llms=await context.request.get(origin+'/llms.txt');assert.equal(llms.status(),200);assert.match(llms.headers()['content-type'],/text\/plain/);assert.match(await llms.text(),/Canonical origin: https:\/\/newdawnlol\.com/);
  assert.deepEqual(errors,[]);
- console.log('Browser checks passed: 6 pages × 4 widths; no JS; FAQ, metadata, 404s, redirect and sharing image.');
+ console.log('Browser checks passed: 6 pages × 4 widths; no JS; FAQ, captions, icons, llms.txt, metadata, 404s, redirect and sharing image.');
 })().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{if(browser)await browser.close();server.kill();});

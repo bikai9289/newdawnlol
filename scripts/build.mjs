@@ -24,7 +24,7 @@ const nav = route => `<a class="skip" href="#main">Skip to content</a><header cl
 const footer = `<footer class="shell footer"><a class="brand" href="/">NEW DAWN / LOL</a><p>An independent League of Legends guide. Not affiliated with or endorsed by Riot Games. Game names and trademarks belong to their owners.</p><div><a href="/about/">About, sources & credits</a><a href="https://www.leagueoflegends.com/en-us/new-dawn/">Official Riot updates ↗</a></div></footer>`;
 function document({route, title, description, body, indexable = true, schema = [], lang = 'en', alternates = []}) {
   const url = origin + route;
-  return `<!doctype html><html lang="${esc(lang)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="theme-color" content="#0c1214"><link rel="canonical" href="${esc(url)}">${(!site.indexing || !indexable) ? '<meta name="robots" content="noindex,follow">' : ''}${alternates.map(p => `<link rel="alternate" hreflang="${esc(p.lang)}" href="${esc(origin+p.route)}">`).join('')}${alternates.length ? `<link rel="alternate" hreflang="x-default" href="${esc(origin+(alternates.find(p=>p.lang==='en')?.route || route))}">` : ''}<meta property="og:type" content="website"><meta property="og:site_name" content="New Dawn LoL"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${esc(origin+site.socialImage)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="New Dawn LoL — independent 2027 update guide"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${esc(origin+site.socialImage)}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css">${schema.length ? `<script type="application/ld+json">${json({'@context':'https://schema.org','@graph':schema})}</script>` : ''}</head><body>${nav(route)}${body}${footer}</body></html>`;
+  return `<!doctype html><html lang="${esc(lang)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="theme-color" content="#0c1214"><link rel="canonical" href="${esc(url)}">${(!site.indexing || !indexable) ? '<meta name="robots" content="noindex,follow">' : ''}${alternates.map(p => `<link rel="alternate" hreflang="${esc(p.lang)}" href="${esc(origin+p.route)}">`).join('')}${alternates.length ? `<link rel="alternate" hreflang="x-default" href="${esc(origin+(alternates.find(p=>p.lang==='en')?.route || route))}">` : ''}<meta property="og:type" content="website"><meta property="og:site_name" content="New Dawn LoL"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${esc(origin+site.socialImage)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="New Dawn LoL — independent 2027 update guide"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${esc(origin+site.socialImage)}"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180"><link rel="stylesheet" href="/site.css">${schema.length ? `<script type="application/ld+json">${json({'@context':'https://schema.org','@graph':schema})}</script>` : ''}</head><body>${nav(route)}${body}${footer}</body></html>`;
 }
 function timeline() {
   return `<section class="timeline" id="timeline"><span class="eyebrow">03 / THE ROAD AHEAD</span><h2>The New Dawn timeline</h2><ol>${content.timeline.map(item=>`<li><span class="timeline-date">${esc(item.date)}</span><h3>${esc(item.label)}</h3><span class="badge">${esc(item.status)}</span><p>${esc(item.detail)}</p>${citations([item.sourceId])}</li>`).join('')}</ol></section>`;
@@ -32,7 +32,7 @@ function timeline() {
 function figure(image,hero=false){
  if(!image)return '';
  if(!fs.existsSync(path.join(root,'public',image.src)))throw Error('Missing editorial image: '+image.src);
- return `<figure class="editorial-image ${hero?'hero-art':''}"><img src="${esc(image.src)}" width="${image.width||1280}" height="${image.height||720}" alt="${esc(image.alt)}" ${hero?'fetchpriority="high"':'loading="lazy"'} decoding="async"><figcaption>${esc(image.caption)} · © Riot Games · <a href="${esc(source(image.sourceId).url)}">Original source ↗</a></figcaption></figure>`;
+ return `<figure class="editorial-image ${hero?'hero-art':''}"><img src="${esc(image.src)}" width="${image.width||1280}" height="${image.height||720}" alt="${esc(image.alt)}" ${hero?'fetchpriority="high"':'loading="lazy"'} decoding="async"><figcaption><span class="caption-text">${esc(image.caption)}</span><span class="caption-meta">© Riot Games · <a href="${esc(source(image.sourceId).url)}">Original source ↗</a></span></figcaption></figure>`;
 }
 for (const page of pages) {
   const home = page.route === '/';
@@ -54,8 +54,38 @@ write('about/index.html', document({route:'/about/',title:'About & Credits | New
 write('404.html', document({route:'/404.html',title:'Page not found | New Dawn LoL',description:'Return to the New Dawn guide.',indexable:false,body:'<main id="main" class="shell legal"><span class="eyebrow">404 / OFF THE MAP</span><h1>Nothing here. Yet.</h1><p>This page has not been published or does not exist.</p><a class="button" href="/">Back to the overview ↗</a></main>'}));
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${site.indexing ? pages.map(p=>`\n<url><loc>${esc(origin+p.route)}</loc><lastmod>${dates[p.route]}</lastmod></url>`).join('') : ''}\n</urlset>\n`);
 write('robots.txt', `User-agent: *\n${site.indexing ? 'Allow: /' : 'Disallow: /'}\n\nSitemap: ${origin}/sitemap.xml\n`);
+write('llms.txt', [
+  `# ${site.name}`,
+  '',
+  '> Independent, source-led English guide to League of Legends New Dawn (planned 2027 update). Not affiliated with or endorsed by Riot Games.',
+  '',
+  `Canonical origin: ${origin}`,
+  `Sitemap: ${origin}/sitemap.xml`,
+  '',
+  '## Current Status',
+  ...content.releaseStatus.map(item => `- ${item.label}: ${item.value}`),
+  '',
+  '## Announced Timeline',
+  ...content.timeline.map(item => {
+    const src = source(item.sourceId);
+    return `- ${item.date} — ${item.label} (${item.status}): ${item.detail} [Source: ${src.title}](${src.url})`;
+  }),
+  '',
+  '## Published Guides',
+  ...(site.indexing
+    ? pages.map(p => `- [${p.title}](${origin + p.route}): ${p.description} (Source checked: ${dates[p.route]})`)
+    : ['- Indexing is disabled for this build.']),
+  '',
+  '## Editorial Policy & Attribution',
+  `- [About & Credits](${origin}/about/): Editorial policy, privacy, CC BY-SA 4.0 license and Riot Games Legal Jibber Jabber attribution.`,
+  `- [Artwork Provenance](${origin}/art-sources.json): Asset licenses and original source links.`,
+  '',
+  '## Cited Sources',
+  ...content.sources.map(s => `- [${s.title}](${s.url}) (${s.type}${s.checked ? `, checked ${s.checked}` : ''}): ${s.note}`),
+  ''
+].join('\n'));
 write('_redirects', pages.filter(p=>p.route!=='/').map(p=>`${p.route}index.html ${p.route} 301\n`).join('')+'/about/index.html /about/ 301\n/index.html / 301\n');
-write('_headers', `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'\n${site.indexing ? '' : '  X-Robots-Tag: noindex, follow\n'}/assets/*\n  Cache-Control: public, max-age=86400\n`);
+write('_headers', `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Strict-Transport-Security: max-age=31536000; includeSubDomains\n  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'\n${site.indexing ? '' : '  X-Robots-Tag: noindex, follow\n'}\n/assets/*\n  Cache-Control: public, max-age=86400\n\nhttps://:project.pages.dev/*\n  X-Robots-Tag: noindex\n\nhttps://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex\n`);
 const previous = output + '-previous';
 const hadPrevious = fs.existsSync(destination);
 if (hadPrevious) fs.renameSync(destination, previous);
