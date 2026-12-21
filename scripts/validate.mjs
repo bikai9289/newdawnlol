@@ -25,7 +25,7 @@ export function validateContent(content, dates, site, locales) {
   const routes = new Set();
   const image = value => {
     if(!value)return;
-    if(!/^\/assets\/[a-z0-9-]+\.webp$/.test(value.src)||!text(value.alt)||!text(value.caption)||!sourceIds.has(value.sourceId))fail('invalid editorial image');
+    if(!/^\/assets\/[a-z0-9-]+\.webp$/.test(value.src)||!text(value.alt)||!text(value.caption)||!sourceIds.has(value.sourceId)||(value.original!==undefined&&typeof value.original!=='boolean'))fail('invalid editorial image');
   };
   for (const page of content.pages) {
     if (!/^\/(?:[a-z0-9-]+\/)*$/.test(page.route) || routes.has(page.route)) fail('invalid or duplicate route');

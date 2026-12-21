@@ -37,7 +37,14 @@ test('favicon ICO and PNG icons exist with valid formats, head links and provena
 
  const provenance=JSON.parse(fs.readFileSync(path.join(root,'public/art-sources.json'),'utf8'));
  const paths=new Set(provenance.assets.map(a=>a.path));
- for(const expected of ['/favicon.svg','/favicon.ico','/assets/favicon-48.png','/assets/apple-touch-icon.png']){
+ for(const expected of [
+  '/favicon.svg','/favicon.ico','/assets/favicon-48.png','/assets/apple-touch-icon.png',
+  '/assets/editorial-horizon-timeline.webp','/assets/editorial-hextech-engine.webp',
+  '/assets/editorial-summoners-rift.webp','/assets/editorial-runes-forge.webp',
+  '/assets/editorial-teaser-lens.webp','/assets/diagram-release-roadmap.webp',
+  '/assets/diagram-update-vs-sequel.webp','/assets/diagram-season1-vs-newdawn.webp',
+  '/assets/diagram-rift-evidence.webp','/assets/diagram-evidence-ladder.webp'
+ ]){
   assert.ok(paths.has(expected),`art-sources.json records ${expected}`);
  }
 });
@@ -110,18 +117,26 @@ test('llms.txt respects SITE_URL and indexing=false in isolated builds',()=>{
  }finally{fs.rmSync(tmp,{recursive:true,force:true});}
 });
 
-test('figure captions group copyright and source link cleanly without orphaned dots',()=>{
+test('figure captions group copyright or original credit cleanly and every editorial page is well-illustrated',()=>{
  const css=read('site.css');
  assert.ok(css.includes('.editorial-image figcaption{display:flex;flex-wrap:wrap;'));
  assert.ok(css.includes('.editorial-image .caption-meta{white-space:nowrap}'));
+ assert.ok(css.includes('.article p.section-lead{'));
+ assert.ok(css.includes('.related-card{'));
+
+ const content=JSON.parse(fs.readFileSync(path.join(root,'src/data/content.json'),'utf8'));
+ const publishedHeroes=content.pages.filter(p=>p.published).map(p=>p.heroImage?.src);
+ assert.equal(new Set(publishedHeroes).size,publishedHeroes.length,'every published editorial page has a unique hero image');
 
  for(const file of ['index.html','release-date/index.html','changes/index.html','teaser/index.html','lol-2/index.html','map/index.html']){
   const html=read(file);
   const captions=[...html.matchAll(/<figcaption>([\s\S]*?)<\/figcaption>/g)].map(m=>m[1]);
-  assert.ok(captions.length>=1,`${file} has at least one figcaption`);
+  assert.ok(captions.length>=4,`${file} has at least 4 illustrated figures (got ${captions.length})`);
   for(const cap of captions){
-   assert.match(cap,/^<span class="caption-text">[^<]+<\/span> <span class="caption-meta">© Riot Games · <a href="https:\/\/[^"]+">Original source ↗<\/a><\/span>$/);
+   assert.match(cap,/^<span class="caption-text">[^<]+<\/span> <span class="caption-meta">(?:© Riot Games · <a href="https:\/\/[^"]+">Original source ↗<\/a>|Original graphic · <a href="https:\/\/[^"]+">Source basis ↗<\/a>)<\/span>$/);
   }
+  assert.ok(html.includes('class="section-lead"'),`${file} highlights section lead answers`);
+  assert.equal((html.match(/class="related-card"/g)||[]).length,5,`${file} renders 5 illustrated related guide cards`);
  }
 });
 

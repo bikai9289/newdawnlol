@@ -200,6 +200,13 @@
           "related": {
             "href": "/lol-2/",
             "label": "Read the dedicated update-versus-sequel guide"
+          },
+          "image": {
+            "src": "/assets/diagram-update-vs-sequel.webp",
+            "alt": "Comparison diagram contrasting Riot's confirmed New Dawn update direction with standalone League of Legends 2 shorthand",
+            "caption": "Update vs. standalone sequel comparison based on Riot’s November 16 clarification.",
+            "sourceId": "meddler",
+            "original": true
           }
         },
         {
@@ -301,6 +308,13 @@
           "related": {
             "href": "/release-date/#january",
             "label": "See the reveal and release timeline"
+          },
+          "image": {
+            "src": "/assets/diagram-release-roadmap.webp",
+            "alt": "Four-stage New Dawn milestone roadmap separating the November teaser, January reveal, playtesting and later 2027 launch window",
+            "caption": "Four announced milestones separating the January reveal, playtesting and later 2027 launch.",
+            "sourceId": "riot-season1",
+            "original": true
           }
         },
         {
@@ -421,6 +435,13 @@
           "related": {
             "href": "/#lol-2",
             "label": "Why New Dawn is not a standalone LoL 2"
+          },
+          "image": {
+            "src": "/assets/diagram-release-roadmap.webp",
+            "alt": "Four-stage New Dawn milestone roadmap separating the November teaser, January reveal, playtesting and later 2027 launch window",
+            "caption": "Release-window roadmap keeping the January reveal, playtesting and 2027 launch separate.",
+            "sourceId": "riot-season1",
+            "original": true
           }
         },
         {
@@ -528,12 +549,11 @@
             "label": "Compare confirmed facts with open questions"
           },
           "image": {
-            "src": "/assets/official-ahri.webp",
-            "alt": "Existing League of Legends Ahri splash illustration",
-            "caption": "Existing League artwork. This is not a preview of a New Dawn champion model.",
-            "sourceId": "ahri-art",
-            "width": 1215,
-            "height": 717
+            "src": "/assets/diagram-evidence-ladder.webp",
+            "alt": "Four-tier evidence ladder ranking official Riot announcements and developer clarifications above previews and unsourced countdowns",
+            "caption": "Evidence ladder for checking New Dawn countdowns and launch claims against primary announcements.",
+            "sourceId": "riot-news",
+            "original": true
           }
         },
         {
@@ -551,7 +571,14 @@
             "Riot’s New Dawn hub currently offers email subscriptions for updates. Subscribe there to learn more as details are announced; subscribing does not reserve a testing place. Riot gives no calendar date for the playtest.",
             "Meddler describes New Dawn as an update to League, rather than a standalone game. That is a reason to be careful with unrelated downloads advertising “LoL 2 access.” We link to Riot’s announcement channels and do not distribute an installer, activation key or account-connection tool.",
             "Participation requirements and the testing environment still need their own announcement. A playtest does not establish the live launch day."
-          ]
+          ],
+          "image": {
+            "src": "/assets/editorial-hextech-engine.webp",
+            "alt": "Editorial illustration of an obsidian and antique-gold arcane crystal core representing technical testing and engine upgrades",
+            "caption": "Editorial illustration of technical testing ahead of launch. Not official Riot gameplay footage.",
+            "sourceId": "riot-season1",
+            "original": true
+          }
         },
         {
           "id": "watch",
@@ -599,10 +626,11 @@
         }
       ],
       "heroImage": {
-        "src": "/assets/official-teaser.webp",
-        "alt": "Official League of Legends New Dawn teaser artwork",
-        "caption": "The next chapter of League · Official teaser, November 2026",
-        "sourceId": "teaser"
+        "src": "/assets/editorial-horizon-timeline.webp",
+        "alt": "Editorial illustration of an antique-gold astrolabe over a glowing dawn horizon representing the 2027 release window",
+        "caption": "Editorial illustration of the 2027 release horizon. Not official Riot footage.",
+        "sourceId": "riot-news",
+        "original": true
       },
       "navLabel": "Release date",
       "relatedRoutes": [
@@ -626,10 +654,11 @@
       "lead": "A change list with its limits attached.",
       "intro": "Riot has announced January 2027 season changes ahead of New Dawn’s later launch. Keep those plans separate from the New Dawn clarifications below; neither is a complete set of final patch notes.",
       "heroImage": {
-        "src": "/assets/official-teaser.webp",
-        "alt": "Official League of Legends New Dawn teaser thumbnail",
-        "caption": "Official teaser. Promotional material, not final patch notes.",
-        "sourceId": "teaser"
+        "src": "/assets/editorial-runes-forge.webp",
+        "alt": "Editorial illustration of a glowing antique-gold arcane keystone relic and floating rune shards over dark obsidian stone",
+        "caption": "Editorial illustration of streamlined runes and forged items. Not official Riot game assets.",
+        "sourceId": "meddler",
+        "original": true
       },
       "relatedRoutes": [
         "/",
@@ -697,6 +726,13 @@
           "related": {
             "href": "/release-date/#january",
             "label": "Separate the season update, reveal, playtesting and launch"
+          },
+          "image": {
+            "src": "/assets/diagram-season1-vs-newdawn.webp",
+            "alt": "Two-track diagram separating January 2027 Season 1 rune, item, Ranked Rush and ARAM plans from the later New Dawn update",
+            "caption": "Visual separation of January 2027 Season 1 plans from New Dawn’s later launch direction.",
+            "sourceId": "riot-season1",
+            "original": true
           }
         },
         {
@@ -782,7 +818,14 @@
             "meddler",
             "tracker",
             "teaser"
-          ]
+          ],
+          "image": {
+            "src": "/assets/editorial-hextech-engine.webp",
+            "alt": "Editorial illustration of an obsidian and antique-gold arcane crystal core representing League's upgraded Hextech engine",
+            "caption": "Editorial illustration representing League’s upgraded Hextech engine and system continuity. Not Riot footage.",
+            "sourceId": "meddler",
+            "original": true
+          }
         },
         {
           "id": "champion-continuity",
@@ -802,6 +845,14 @@
           "related": {
             "href": "/lol-2/#collection",
             "label": "Read the collection-continuity explanation"
+          },
+          "image": {
+            "src": "/assets/official-ahri.webp",
+            "alt": "Existing League of Legends Ahri splash illustration",
+            "caption": "Existing League champion artwork for continuity context. Not a preview of a New Dawn model.",
+            "sourceId": "ahri-art",
+            "width": 1215,
+            "height": 717
           }
         },
         {
@@ -821,6 +872,13 @@
           "related": {
             "href": "/map/",
             "label": "Open the New Dawn map evidence guide"
+          },
+          "image": {
+            "src": "/assets/diagram-rift-evidence.webp",
+            "alt": "Schematic diagram comparing current Summoner's Rift lane and objective vocabulary against attributed preview visuals and unconfirmed rules",
+            "caption": "Current Summoner’s Rift vocabulary baseline versus visual preview reporting and open rules.",
+            "sourceId": "map-report",
+            "original": true
           }
         },
         {
@@ -898,10 +956,11 @@
       "lead": "Watch the source. Keep the context.",
       "intro": "Riot’s official League of Legends: New Dawn Teaser was published in November 2026. This guide points to that upload and explains which announcements travel with it, without treating promotional footage as final patch documentation.",
       "heroImage": {
-        "src": "/assets/official-teaser.webp",
-        "alt": "Blitzcrank on the official New Dawn teaser thumbnail",
-        "caption": "Official New Dawn teaser thumbnail. Open the original upload below.",
-        "sourceId": "teaser"
+        "src": "/assets/editorial-teaser-lens.webp",
+        "alt": "Editorial illustration of a brushed antique-gold cinema lens and glass prism refracting warm dawn light beams",
+        "caption": "Editorial illustration of frame-by-frame preview inspection. Not official Riot video footage.",
+        "sourceId": "teaser",
+        "original": true
       },
       "relatedRoutes": [
         "/",
@@ -922,7 +981,13 @@
           ],
           "sourceIds": [
             "teaser"
-          ]
+          ],
+          "image": {
+            "src": "/assets/official-teaser.webp",
+            "alt": "Blitzcrank on the official New Dawn teaser thumbnail",
+            "caption": "Official New Dawn teaser thumbnail. Open the original upload below.",
+            "sourceId": "teaser"
+          }
         },
         {
           "id": "announcement",
@@ -960,6 +1025,13 @@
           "related": {
             "href": "/changes/#change-ledger",
             "label": "Read the confirmed change ledger"
+          },
+          "image": {
+            "src": "/assets/diagram-evidence-ladder.webp",
+            "alt": "Four-tier evidence ladder ranking official Riot news and developer clarifications above teaser visuals and uploader commentary",
+            "caption": "Four-tier verification guide separating official statements from preview glimpses and re-uploads.",
+            "sourceId": "teaser",
+            "original": true
           }
         },
         {
@@ -1064,10 +1136,11 @@
       "lead": "A major update to the League you know.",
       "intro": "Riot has not announced a standalone League of Legends 2 in the sources reviewed here. New Dawn is a major update to the existing League of Legends, according to Riot Meddler’s clarification. “LoL 2” is shorthand used in discussion, not the name of a confirmed sequel.",
       "heroImage": {
-        "src": "/assets/official-teaser.webp",
-        "alt": "Official League of Legends New Dawn teaser artwork",
-        "caption": "New Dawn is the update name. It is not an announced standalone sequel.",
-        "sourceId": "teaser"
+        "src": "/assets/editorial-hextech-engine.webp",
+        "alt": "Editorial illustration of an obsidian-glass and antique-gold arcane crystal core representing League's upgraded Hextech engine",
+        "caption": "Editorial illustration of League’s upgraded Hextech engine. Not official Riot artwork.",
+        "sourceId": "meddler",
+        "original": true
       },
       "relatedRoutes": [
         "/",
@@ -1089,7 +1162,14 @@
           "sourceIds": [
             "meddler",
             "tracker"
-          ]
+          ],
+          "image": {
+            "src": "/assets/diagram-update-vs-sequel.webp",
+            "alt": "Side-by-side diagram contrasting confirmed New Dawn update facts against unannounced standalone League of Legends 2 claims",
+            "caption": "Direct comparison of Riot’s confirmed update direction against standalone sequel shorthand.",
+            "sourceId": "meddler",
+            "original": true
+          }
         },
         {
           "id": "collection",
@@ -1107,6 +1187,14 @@
           "related": {
             "href": "/changes/",
             "label": "Check what the continuity statements do and do not confirm"
+          },
+          "image": {
+            "src": "/assets/official-ahri.webp",
+            "alt": "Existing League of Legends Ahri splash illustration",
+            "caption": "Existing League champion artwork illustrating collection continuity. Not a New Dawn model preview.",
+            "sourceId": "ahri-art",
+            "width": 1215,
+            "height": 717
           }
         },
         {
@@ -1140,6 +1228,13 @@
           "related": {
             "href": "/release-date/",
             "label": "Read the New Dawn release-window guide"
+          },
+          "image": {
+            "src": "/assets/diagram-release-roadmap.webp",
+            "alt": "Four-stage New Dawn milestone roadmap showing the November teaser, January reveal, playtesting and later 2027 update launch",
+            "caption": "Confirmed New Dawn update timeline; no standalone LoL 2 preorder or installer is announced.",
+            "sourceId": "riot-news",
+            "original": true
           }
         }
       ],
@@ -1171,10 +1266,11 @@
       "lead": "Summoner’s Rift: the preview and the open questions.",
       "intro": "Preview coverage of the League of Legends New Dawn map describes refreshed Summoner’s Rift scenery, jungle areas and creatures, and updated minions. This LoL New Dawn map guide breaks those reported visuals down across terrain and vision, jungle camps, and major objectives—keeping preview observations separate from rules that still need confirmation.",
       "heroImage": {
-        "src": "/assets/official-teaser.webp",
-        "alt": "Official New Dawn teaser thumbnail, not a map diagram",
-        "caption": "Official teaser thumbnail. This image is not a New Dawn map layout.",
-        "sourceId": "teaser"
+        "src": "/assets/editorial-summoners-rift.webp",
+        "alt": "Original atmospheric fantasy river-valley illustration at dawn with carved stone archways and forest paths",
+        "caption": "Original atmospheric river-valley illustration for editorial context. Not Riot gameplay footage or a map layout.",
+        "sourceId": "map-report",
+        "original": true
       },
       "relatedRoutes": [
         "/",
@@ -1219,6 +1315,13 @@
                 "Changes to overall map dimensions, lane symmetry, turret ranges or a separate game mode."
               ]
             ]
+          },
+          "image": {
+            "src": "/assets/diagram-rift-evidence.webp",
+            "alt": "Current Summoner's Rift lane, jungle, Baron and Dragon pit vocabulary schematic alongside reported preview visuals and unconfirmed rules",
+            "caption": "Current Summoner’s Rift baseline schematic contrasted with attributed preview notes and open rules.",
+            "sourceId": "rift-basics",
+            "original": true
           }
         },
         {
@@ -1317,7 +1420,13 @@
           ],
           "sourceIds": [
             "rift-basics"
-          ]
+          ],
+          "image": {
+            "src": "/assets/official-teaser.webp",
+            "alt": "Official League of Legends New Dawn teaser promotional thumbnail",
+            "caption": "Official November 2026 teaser thumbnail for preview context. Not a measured Summoner’s Rift diagram.",
+            "sourceId": "teaser"
+          }
         },
         {
           "id": "visuals-geometry",
@@ -1334,6 +1443,13 @@
           "related": {
             "href": "/teaser/#viewing-checklist",
             "label": "Use the teaser viewing checklist"
+          },
+          "image": {
+            "src": "/assets/editorial-teaser-lens.webp",
+            "alt": "Editorial illustration of a brushed antique-gold optical prism refracting light beams across dark slate",
+            "caption": "Editorial illustration contrasting visual presentation with verified playable geometry. Not Riot footage.",
+            "sourceId": "map-report",
+            "original": true
           }
         },
         {

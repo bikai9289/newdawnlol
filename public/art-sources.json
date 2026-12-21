@@ -33,6 +33,86 @@
       "type": "Original typography and geometric horizon; 1200x630"
     },
     {
+      "path": "/assets/editorial-horizon-timeline.webp",
+      "creator": "New Dawn LoL project",
+      "license": "CC BY-SA 4.0",
+      "type": "Original editorial illustration; 1280x720 WebP; not official Riot footage",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "path": "/assets/editorial-hextech-engine.webp",
+      "creator": "New Dawn LoL project",
+      "license": "CC BY-SA 4.0",
+      "type": "Original editorial illustration; 1280x720 WebP; not official Riot footage",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "path": "/assets/editorial-summoners-rift.webp",
+      "creator": "New Dawn LoL project",
+      "license": "CC BY-SA 4.0",
+      "type": "Original atmospheric editorial illustration; 1280x720 WebP; not official Riot footage or a map layout",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "path": "/assets/editorial-runes-forge.webp",
+      "creator": "New Dawn LoL project",
+      "license": "CC BY-SA 4.0",
+      "type": "Original editorial illustration; 1280x720 WebP; not official Riot game assets",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "path": "/assets/editorial-teaser-lens.webp",
+      "creator": "New Dawn LoL project",
+      "license": "CC BY-SA 4.0",
+      "type": "Original editorial illustration; 1280x720 WebP; not official Riot video footage",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "path": "/assets/diagram-release-roadmap.webp",
+      "creator": "New Dawn LoL project",
+      "license": "CC BY-SA 4.0",
+      "type": "Original source-led milestone roadmap diagram; 1280x720 WebP",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "path": "/assets/diagram-update-vs-sequel.webp",
+      "creator": "New Dawn LoL project",
+      "license": "CC BY-SA 4.0",
+      "type": "Original source-led update-versus-sequel diagram; 1280x720 WebP",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "path": "/assets/diagram-season1-vs-newdawn.webp",
+      "creator": "New Dawn LoL project",
+      "license": "CC BY-SA 4.0",
+      "type": "Original source-led Season 1 versus New Dawn diagram; 1280x720 WebP",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "path": "/assets/diagram-rift-evidence.webp",
+      "creator": "New Dawn LoL project",
+      "license": "CC BY-SA 4.0",
+      "type": "Original Summoner's Rift baseline and evidence diagram; 1280x720 WebP",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "path": "/assets/diagram-evidence-ladder.webp",
+      "creator": "New Dawn LoL project",
+      "license": "CC BY-SA 4.0",
+      "type": "Original four-tier evidence verification ladder diagram; 1280x720 WebP",
+      "width": 1280,
+      "height": 720
+    },
+    {
       "path": "/assets/official-teaser.webp",
       "creator": "Riot Games",
       "copyright": "© Riot Games",

@@ -57,7 +57,7 @@ GitHub Actions runs `npm run check`. Direct Pages/GitHub integration needs no de
 
 `npm run check`: Node acceptance tests plus clean build. `npm run test:browser`: existing Playwright via `PLAYWRIGHT_MODULE` or resolvable `playwright`; starts its own preview, checks 320/390/768/1440 px, FAQ, browser errors and missing routes, and saves ignored screenshots. Browser tooling is optional, not a build dependency.
 
-`scripts/create-social-card.py` and `scripts/create-favicons.py` are optional Python/Pillow maintenance helpers. The committed 1200×630 PNG, multi-size `favicon.ico` and PNG brand icons are copied directly in normal builds. Geometric graphics are original; official video thumbnails retain Riot copyright. Provenance is in `public/art-sources.json`.
+`scripts/create-social-card.py`, `scripts/create-favicons.py` and `scripts/create-diagrams.py` are optional Python/Pillow maintenance helpers. The committed 1200×630 PNG, multi-size `favicon.ico`, PNG brand icons and original WebP editorial graphics/diagrams are copied directly in normal builds. Project illustrations and diagrams are licensed under CC BY-SA 4.0 and labeled separately from official Riot thumbnails/splash assets, which retain Riot copyright. Provenance is in `public/art-sources.json`.
 
 ## License
 
